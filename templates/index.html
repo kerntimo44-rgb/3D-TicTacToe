@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>3D TicTacToe</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/three@0.152.2/build/three.min.js"></script>
+  <script src="/static/script.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1>3D TicTacToe</h1>
+
+    <!-- Spielerinformationen -->
+    <div class="players">
+      <div class="player" id="player1">
+        <h2>Spieler 1 <span class="symbol" id="symbol1">X</span></h2>
+        <button class="action-button" onclick="changeColor(1)">Farbe ändern</button>
+        <button class="action-button" onclick="changeName(1)">Name ändern</button>
+      </div>
+      <div class="player" id="player2">
+        <h2>Spieler 2 <span class="symbol" id="symbol2">O</span></h2>
+        <button class="action-button" onclick="changeColor(2)">Farbe ändern</button>
+        <button class="action-button" onclick="changeName(2)">Name ändern</button>
+      </div>
+    </div>
+
+    <!-- Aktiver Spieler -->
+    <h3 id="active-player">Aktiver Spieler: Spieler 1</h3>
+
+    <!-- Spielbereich -->
+    <div class="game-area">
+      <div class="threejs-wrapper">
+        <div class="rotation-buttons">
+          <button class="action-button" onclick="rotateY('left')">↺ Links drehen</button>
+          <button class="action-button" onclick="rotateY('right')">↻ Rechts drehen</button>
+        </div>
+        <div id="threejs-cube"></div>
+      </div>
+
+      <div class="layers">
+        <div class="layer" id="layer-top">
+          <h4>Obere Ebene</h4>
+          <div class="grid" data-layer="0"></div>
+        </div>
+        <div class="layer" id="layer-middle">
+          <h4>Mittlere Ebene</h4>
+          <div class="grid" data-layer="1"></div>
+        </div>
+        <div class="layer" id="layer-bottom">
+          <h4>Untere Ebene</h4>
+          <div class="grid" data-layer="2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Popup bei Gewinn -->
+    <div id="popup" class="popup hidden">
+      <div class="popup-content">
+        <p id="winner-message" style="font-size: 1.5em;">🏆 Spieler X hat gewonnen! 🎉</p>
+        <button class="action-button" onclick="resetGame()">Neues Spiel</button>
+      </div>
+    </div>
+
+    <!-- Popup: Name ändern -->
+    <div id="name-popup" class="popup hidden">
+      <div class="popup-content">
+        <h3>Name ändern</h3>
+        <input type="text" id="new-name" placeholder="Neuer Name">
+        <button class="action-button" onclick="saveName()">Speichern</button>
+        <button class="action-button" onclick="closePopup('name-popup')">Abbrechen</button>
+      </div>
+    </div>
+
+    <!-- Popup: Farbe ändern -->
+    <div id="color-popup" class="popup hidden">
+      <div class="popup-content">
+        <h3>Farbe ändern</h3>
+        <input type="color" id="new-color">
+        <button class="action-button" onclick="saveColor()">Speichern</button>
+        <button class="action-button" onclick="closePopup('color-popup')">Abbrechen</button>
+      </div>
+    </div>
+
+    <!-- Spielfeld zurücksetzen -->
+    <div style="text-align: center; margin-top: 30px;">
+      <button class="action-button" onclick="resetBoardOnly()">Spielfeld zurücksetzen</button>
+    </div>
+  </div>
+</body>
+</html>
